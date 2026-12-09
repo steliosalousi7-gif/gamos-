@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Στέλιος & Ραφαέλλα — Προσκλητήριο Γάμου</title>
+  <style>
+    :root {
+      --bg-color: #f4f1ea;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    body {
+      background-color: var(--bg-color);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      transition: background-color 0.4s ease;
+    }
+    .hint {
+      font-size: 14px;
+      color: #5a6351;
+      margin-bottom: 14px;
+      letter-spacing: 0.5px;
+    }
+    .scene {
+      width: 100%;
+      max-width: 360px;
+      aspect-ratio: 707 / 1000;
+      perspective: 1200px;
+      cursor: pointer;
+    }
+    .card {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transition: transform 0.8s cubic-bezier(0.4, 0.2, 0.2, 1);
+      transform-style: preserve-3d;
+      border-radius: 14px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18);
+    }
+    .card.is-flipped {
+      transform: rotateY(180deg);
+    }
+    .card-face {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #fff;
+    }
+    .card-face img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .card-back {
+      transform: rotateY(180deg);
+    }
+    .controls {
+      margin-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      max-width: 380px;
+    }
+    .btn {
+      background-color: #6b775c;
+      color: #fff;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    .btn:hover {
+      opacity: 0.9;
+    }
+    .btn-outline {
+      background-color: transparent;
+      color: #5a6351;
+      border: 1px solid #6b775c;
+    }
+    .bg-picker {
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: #5a6351;
+    }
+    .dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 1px #ccc;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="hint">Πατήστε πάνω στην κάρτα για περιστροφή</div>
+
+  <div class="scene" onclick="document.getElementById('card').classList.toggle('is-flipped')">
+    <div class="card" id="card">
+      <div class="card-face card-front">
+        <img src="front.jpg" alt="Μπροστινή όψη προσκλητηρίου">
+      </div>
+      <div class="card-face card-back">
+        <img src="back.jpg" alt="Πίσω όψη προσκλητηρίου">
+      </div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <a class="btn" href="https://google.com" target="_blank">📍 Εκκλησία</a>
+    <a class="btn" href="https://google.com" target="_blank">📍 Δεξίωση</a>
+    <button class="btn btn-outline" onclick="downloadICS()">📅 Ημερολόγιο</button>
+    <button class="btn btn-outline" onclick="copyDetails()">📋 Αντιγραφή</button>
+  </div>
+
+  <div class="bg-picker">
+    <span>Φόντο:</span>
+    <div class="dot" style="background:#f4f1ea" onclick="setBg('#f4f1ea')"></div>
+    <div class="dot" style="background:#dce2d5" onclick="setBg('#dce2d5')"></div>
+    <div class="dot" style="background:#2c3028" onclick="setBg('#2c3028')"></div>
+  </div>
+
+  <script>
+    function setBg(color) {
+      document.documentElement.style.setProperty('--bg-color', color);
+    }
+
+    function copyDetails() {
+      const text = "Γάμος Στέλιου & Ραφαέλλας\nΣάββατο 15/05/2027\nΕκκλησία: Ιερός Ναός Πέτρου και Παύλου (17:00)\nΔεξίωση: Diamond Hall, Επισκοπή (19:30)\nΠ.Α μέχρι 19/04/2027 — Άννα: 99842844";
+      navigator.clipboard.writeText(text).then(() => alert("Τα στοιχεία αντιγράφηκαν!"));
+    }
+
+    function downloadICS() {
+      const ics = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "BEGIN:VEVENT",
+        "DTSTART:20270515T140000Z",
+        "DTEND:20270515T210000Z",
+        "SUMMARY:Γάμος Στέλιου & Ραφαέλλας",
+        "LOCATION:Ιερός Ναός Πέτρου και Παύλου / Diamond Hall Επισκοπή",
+        "DESCRIPTION:Μυστήριο στις 17:00, Δεξίωση στις 19:30.",
+        "END:VEVENT",
+        "END:VCALENDAR"
+      ].join("\r\n");
+      const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = "Gamos-Stelios-Rafaella.ics";
+      link.click();
+    }
+  </script>
+
+</body>
+</html>
